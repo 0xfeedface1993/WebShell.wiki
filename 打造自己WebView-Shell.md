@@ -201,7 +201,7 @@ function com_down(file_id, verycode, event) {
 > js抓取的图片对象原生代码是无法解析的，所以转成base64字符串给原生代码
 
 重新理下来就是这样：
-![webshell](/Users/virus1993/Documents/WebShell/webshell/myway.png)
+![webshell](http://oqedp1ccg.bkt.clouddn.com/myway.png)
 
 ### 下载
 好了，抓到下载地址以后就是下载了，下载功能需要支持多个网盘下载同时下载（同一个网盘只有一个任务），那么久需要管理起来，我们首先创建两个结构体，用于下载参数的配置：
