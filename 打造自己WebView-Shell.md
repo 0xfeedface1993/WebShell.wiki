@@ -1,3 +1,4 @@
+
 单纯爬虫的缺点就是不支持浏览器的很多动态特性，单纯是字符串解析的功能.实际上简单的静态数据读取是没有问题的，不过很多一些依赖动态特性的站点就不适用了，也就是说实际的站点还有浏览器一层，我们可以完全模拟浏览器的行为因为浏览器也是基于这个http协议的，但是太多太复杂基本不可行.
 
 ## 为什么要WebView Shell？
@@ -11,7 +12,7 @@ evaluateJavaScript(_ javaScriptString: String, completionHandler: ((Any?, Error?
 
 本身我们使用系统给的API就可以完成对web页面的操作，但是实际代码会及其复杂，甚至不可维护。如下图所示，业务代码和webview之间的关系基本是异步、多线程操作，极度依赖全局变量来进行值传递。
 
-![webshell](/Users/virus1993/Documents/WebShell/webshell.png)
+![webshell](http://oqedp1ccg.bkt.clouddn.com/webshell.png)
 
 一个给原生代码使用的Shell就必不可少了，可以减少很多繁杂又容易出错的工作量。
 
@@ -388,7 +389,7 @@ DownloadManager.share.add(request: request)
 下载搞定了，接下来就是shell的开发了。也就是围绕webview的api再一次封装。
 我把核心方法做成一个类叫WebRiffle，维护着一个WebBullet数组（包含页面链接、js脚本、回调处理闭包），核心实现js注入和回调流程控制，也可以看成一种流程描述模型。
 
-![](/Users/virus1993/Documents/WebShell/webshell/画板_2help.png)
+![](http://oqedp1ccg.bkt.clouddn.com/webriffle.png)
 
 1. 读取当前WebBullet，载入页面，成功以后下一步
 2. 如果有注入js，按顺序注入js，执行成功后下一步
